@@ -1,10 +1,10 @@
 | Section | Item | Detail |
 |---|---|---|
-| Broke | Missing freshers | `0-2 yrs`/`1-3 years` judged on the last number; dedupe ran before the filter |
-| Broke | Inaccurate matching | City/dedupe case-sensitive; months, decimals and `international` misread |
-| Broke | Stale posts, tests | Older duplicate kept; `pytest -q` could not import `jobfeed` |
-| Changed | Experience | Lowest number wins, months become years, text match only when no number |
-| Changed | Feed | Case-insensitive cleaning, filter then dedupe, latest `posted_on` kept, newest first |
-| Changed | Tests | Added root `conftest.py` and edge-case tests; original tests unedited |
-| Threw away | Title filtering | Eligibility follows required experience, so "Senior" titles stay |
-| Threw away | Path-independent `load()` | Build runs from the project root |
+| Broke | Fresher feed | Wrong experience number; dedupe ran before filter; city/dedupe case-sensitive |
+| Broke | Accuracy, tests | Months, decimals, `international` misread; older duplicate kept; `pytest -q` import error |
+| Changed | Cleaning | Number before text, months to years, ignore case, filter then dedupe, latest kept |
+| Changed | Search API | `search()` and a stdlib Vercel `handler` for `GET /`, `/jobs`; original tests unedited |
+| Decided | Input | 400 on unknown, repeated, over-100-char or bad `fresher_only`; blank ignored, `123`/`null` are text |
+| Decided | Output | Plain array, newest first; `fresher_only=false` dedupes levels apart so no fresher post hides |
+| Threw away | Flask/FastAPI, pagination, Redis | Stdlib is enough; data is small and `ISSUE.md` does not ask for them |
+| Threw away | Title filter, movable `load()` path | Eligibility follows experience; build runs from the project root |

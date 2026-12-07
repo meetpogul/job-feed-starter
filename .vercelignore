@@ -1,0 +1,6 @@
+tests/
+conftest.py
+*.md
+.code-review-graph/
+.pytest_cache/
+__pycache__/

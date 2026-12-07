@@ -22,3 +22,21 @@ title (17 "Senior Software Engineer" posts ask for fresher-level experience). Do
 path-independent; the build runs from the project root.
 
 **Known trade-off:** "Fresher or 2+ years" now reads as 2. No such string is in the current data.
+
+## 2026-12-07: How should the API be deployed on Vercel?
+
+**Evidence (Vercel Python runtime docs):** a stdlib server is a `BaseHTTPRequestHandler` class named
+`handler` in `api/`. No port-binding `serve_forever()` mode is documented, and neither is serving `/`
+and `/jobs` from one `api/` file. Relative paths resolve from the project root.
+
+**Decision:** `api/index.py` plus two exact-path rewrites. No capture groups, so rewrites cannot add
+query parameters that the strict parser would reject. No root `app.py`/`server.py`/`main.py`, which
+Vercel treats as entrypoints.
+
+**Not verified on Vercel:** that the handler receives the original path after the rewrite, and which
+repository files are served statically. Check both on a preview deploy.
+
+## 2026-12-07: What does `fresher_only=False` return?
+
+**Evidence:** one dedupe across all posts would hide 15 of the 176 fresher posts behind newer senior
+ones. **Decision:** dedupe fresher and non-fresher posts separately (259 results).
