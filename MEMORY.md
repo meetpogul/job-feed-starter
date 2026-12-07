@@ -33,8 +33,12 @@ and `/jobs` from one `api/` file. Relative paths resolve from the project root.
 query parameters that the strict parser would reject. No root `app.py`/`server.py`/`main.py`, which
 Vercel treats as entrypoints.
 
-**Not verified on Vercel:** that the handler receives the original path after the rewrite, and which
-repository files are served statically. Check both on a preview deploy.
+**Verified on the live deployment (2026-12-07):** the handler receives the original path after the
+rewrite; 60 requests matched the local `respond()` output exactly. Unmatched paths such as `/jobs/`
+get Vercel's plain-text 404, not our JSON one.
+
+**Accepted (owner):** `/data/jobs.json` and `/jobfeed/feed.py` are also served as static files; leave
+it. The data is fictional and the repository is public. `*.md`, `tests/` and `vercel.json` are not served.
 
 ## 2026-12-07: What does `fresher_only=False` return?
 
